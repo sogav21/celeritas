@@ -93,15 +93,17 @@ def main():
     args = parser.parse_args()
 
     if args.input == "-":
+        sys.stdin.reconfigure(encoding="utf-8-sig")
         data = json.load(sys.stdin)
     else:
-        with open(args.input) as f:
+        with open(args.input, encoding="utf-8") as f:
             data = json.load(f)
 
     if args.output:
-        with open(args.output, "w") as f:
+        with open(args.output, "w", encoding="utf-8") as f:
             render(data, f, print_ids=args.ids)
     else:
+        sys.stdout.reconfigure(encoding="utf-8")
         render(data, sys.stdout, print_ids=args.ids)
 
 
